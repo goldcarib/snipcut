@@ -1,2 +1,7 @@
-# snipcut
-SnipCut is a lightweight video trimming app to make cutting and exporting clips fast and intuitive. Designed for simplicity and speed to rapidly extract clips without cumbersome or complex interfaces.
+# Tauri + React + Typescript
+
+This template should help get you started developing with Tauri, React and Typescript in Vite.
+
+## Recommended IDE Setup
+
+- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
