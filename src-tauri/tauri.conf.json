@@ -17,9 +17,9 @@
         "height": 750,
         "resizable": true,
         "decorations": false,
-		"transparent": true,
-		"shadow": false,
-		"alwaysOnTop": false    
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": false    
       }
     ],
     "security": {
@@ -36,8 +36,8 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
-	"resources": [
-	  "binaries/ffmpeg"
-	]	
+    "externalBin": [
+      "binaries/ffmpeg"
+    ]
   }
 }

@@ -3,8 +3,8 @@ import { open, save } from "@tauri-apps/plugin-dialog";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { 
-  Plus, Settings, Trash2, Video, CheckCircle2, 
-  Pencil, Minus, X, Folder, Palette, Layers, Scissors, Droplets, Cloud
+  Plus, Trash2, Video, CheckCircle2, 
+  Pencil, Minus, X, Palette, Droplets
 } from "lucide-react";
 
 const appWindow = getCurrentWindow();
@@ -31,7 +31,7 @@ function App() {
   const [previewMap, setPreviewMap] = useState<Record<string, string>>({});
   const [sliceConfig, setSliceConfig] = useState<Record<string, {ratio: string, effect: string}>>({});
   const [showSuccess, setShowSuccess] = useState(false);
-  const [lastFolder, setLastFolder] = useState<string | null>(null);
+  //const [lastFolder, setLastFolder] = useState<string | null>(null);
 
   // --- Helpers ---
   const getDuration = (start: string, end: string) => {
@@ -42,13 +42,22 @@ function App() {
     } catch { return "0s"; }
   };
 
-  const updatePreview = async (sliceId: string, timestamp: string) => {
-    if (!videoPath) return;
-    try {
-      const b64 = await invoke("get_preview_frame", { inputPath: videoPath, timestamp }) as string;
-      setPreviewMap(prev => ({ ...prev, [sliceId]: b64 }));
-    } catch (e) { console.error(e); }
-  };
+	const updatePreview = async (sliceId: string, timestamp: string) => {
+	  if (!videoPath) return;
+	  try {
+		// Pass sliceId so Rust creates a unique file for THIS slice
+		const b64 = await invoke("get_preview_frame", { 
+		  inputPath: videoPath, 
+		  timestamp, 
+		  sliceId 
+		}) as string;
+
+		// Use functional update (prev => ...) to ensure we don't drop other previews
+		setPreviewMap(prev => ({ ...prev, [sliceId]: b64 }));
+	  } catch (e) { 
+		console.error("Preview failed for slice", sliceId, e); 
+	  }
+	};
 
   const pickVideo = async () => {
     const selected = await open({ multiple: false, filters: [{ name: "Video", extensions: ["mp4", "mov", "avi"] }] });
@@ -66,7 +75,7 @@ function App() {
         
         const out = await save({ defaultPath: slice.name || `clip_${idx + 1}.mp4` });
         if (out) {
-          setLastFolder(out.substring(0, out.lastIndexOf(/[\\/]/)));
+          //setLastFolder(out.substring(0, out.lastIndexOf(/[\\/]/)));
           await invoke("export_slice", { inputPath: videoPath, start: slice.start, end: slice.end, outputPath: out, vfFilter: filter });
         }
       }
@@ -112,7 +121,7 @@ function App() {
 	  }));
 	};
 	
-	const validateAndSyncTime = (sliceId: string, updatedSlices: typeof slices) => {
+	/*const validateAndSyncTime = (sliceId: string, updatedSlices: typeof slices) => {
 	  return updatedSlices.map(s => {
 		if (s.id !== sliceId) return s;
 
@@ -133,7 +142,7 @@ function App() {
 		}
 		return s;
 	  });
-	};
+	};*/
 	
 	useEffect(() => {
 	if (!videoPath) return;
