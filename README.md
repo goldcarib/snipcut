@@ -1,7 +1,18 @@
-# Tauri + React + Typescript
+# SnipCut - Video Slicer
 
-This template should help get you started developing with Tauri, React and Typescript in Vite.
+A high-performance video slicing tool built with Tauri (Rust) and React.
 
-## Recommended IDE Setup
+## Prerequisites
+Before running this project, you must have the following installed on your system:
 
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+1. **Rust:** [Install Rust](https://www.rust-lang.org/tools/install)
+2. **Node.js:** [Install Node.js](https://nodejs.org/)
+3. **FFmpeg:** Ensure `ffmpeg` is installed and added to your system PATH.
+4. **Tauri Dependencies:** Follow the [Tauri Setup Guide](https://tauri.app/v1/guides/getting-started/prerequisites) for your specific OS (Windows/Mac/Linux).
+
+## Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/goldcarib/snipcut
+   cd snipcut
